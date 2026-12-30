@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 greeting for a friend. Press the button to watch a gold and midnight-blue cinematic sequence with a countdown, fireworks, messages, music and a replay option.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+body{display:grid;place-items:center}
+#wrap{width:100%;height:100%;display:grid;place-items:center;container-type:size}
+#stage{position:relative;width:min(100cqw,56.25cqh);aspect-ratio:9/16;overflow:hidden;container-type:size;background:#000;color:#f6dfa0;font-family:'Cormorant Garamond',Georgia,serif;text-align:center}
+.layer,canvas,.scene{position:absolute;inset:0;width:100%;height:100%}
+#sky{opacity:0;background:radial-gradient(ellipse 90% 30% at 30% 28%,#31408a88,transparent 70%),radial-gradient(ellipse 80% 35% at 75% 62%,#4a2a6a66,transparent 70%),linear-gradient(160deg,#020412,#0a1440 50%,#02030a)}
+#rays{position:absolute;left:-75%;top:-25%;width:250%;aspect-ratio:1;opacity:0;background:repeating-conic-gradient(#ffd47a22 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(#000,transparent 62%);mask:radial-gradient(#000,transparent 62%);animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqh;padding:0 8cqw;visibility:hidden;pointer-events:none}
+.line{font-size:8cqw;line-height:1.35;font-style:italic;text-shadow:0 0 18px #d99a2b99}
+.gold{background:linear-gradient(175deg,#fff6cf 15%,#f2c45a 42%,#8d5a12 55%,#ffe08a 72%,#b47b1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deep{filter:drop-shadow(0 .6cqw 0 #7a500f) drop-shadow(0 .9cqw 0 #3f2804) drop-shadow(0 0 5cqw #ffb52e88)}
+.num{font:900 62cqw/1.1 Cinzel,serif}
+.year{font:900 29cqw/1.1 Cinzel,serif;white-space:nowrap}
+.mirror{transform:scaleY(-1);opacity:.25;margin-top:-5cqh;-webkit-mask:linear-gradient(transparent 45%,#000);mask:linear-gradient(transparent 45%,#000)}
+.title{font:900 10.5cqw/1.35 Cinzel,serif}
+.name{font:900 11cqw/1.25 Cinzel,serif;max-width:100%;overflow-wrap:anywhere;padding:.1em 0}
+.small{font-size:6.6cqw;line-height:1.4}
+button{font-family:Cinzel,serif;cursor:pointer;color:#f6dfa0;border:1px solid #e8b94f;background:#0a123acc;border-radius:99px}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#open{position:absolute;left:10%;right:10%;top:58%;padding:4.5cqw;font-size:5cqw;line-height:1.5;color:#1b1103;background:linear-gradient(100deg,#b9801f,#ffe7a3,#c8902c);box-shadow:0 0 8cqw #ffbe4288}
+#intro{position:absolute;top:30%;width:100%;font:600 8cqw/1.6 Cinzel,serif}
+#mute,#replay{position:absolute;z-index:5;font-size:3.8cqw;padding:2cqw 4cqw}
+#mute{top:3cqw;right:3cqw}
+#replay{bottom:3cqh;left:50%;transform:translateX(-50%);display:none}
+#flash{background:#fff2c4;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap"><main id="stage">
+  <div class="layer" id="sky"></div>
+  <div id="rays"></div>
+  <canvas id="fx"></canvas>
+
+  <section class="scene" id="s1"><p class="line">A beautiful new chapter is about to begin...</p></section>
+  <section class="scene" id="s2"><div class="deep"><div class="num gold" id="num">3</div></div></section>
+  <section class="scene" id="s3">
+    <div class="deep yr"><div class="year gold">2027</div></div>
+    <div class="year gold mirror" aria-hidden="true">2027</div>
+    <div class="deep hny"><h1 class="title gold">HAPPY NEW YEAR!</h1></div>
+  </section>
+  <section class="scene" id="s4">
+    <p class="line">Another year, another 365 opportunities to smile, dream and achieve.</p>
+    <p class="line">May your 2027 be filled with happiness, success, good health and unforgettable memories.</p>
+  </section>
+  <section class="scene" id="s5">
+    <div class="deep"><h2 class="name gold" id="name"></h2></div>
+    <p class="title gold" style="font-size:6.5cqw">Keep Smiling. Keep Shining. Keep Winning!</p>
+    <p class="line small">May every dream of yours turn into reality.</p>
+    <p class="line small">Happy New Year 2027! ❤️</p>
+  </section>
+
+  <div class="layer" id="flash"></div>
+  <div class="layer" id="start">
+    <p id="intro" class="gold">For<br><span id="for"></span></p>
+    <button id="open">Open Your New Year Surprise</button>
+  </div>
+  <button id="mute" aria-pressed="false">Mute</button>
+  <button id="replay">Replay</button>
+</main></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+// Change your friend's name here
+const FRIEND_NAME = "YAMINI";
+
+const $ = s => document.querySelector(s);
+$('#name').textContent = $('#for').textContent = FRIEND_NAME;
+
+/* ---------- Particles ---------- */
+const cv = $('#fx'), g = cv.getContext('2d');
+let W = 0, H = 0, parts = [], mode = 'dust', tl, muted = false;
+const rnd = (a, b) => a + Math.random() * (b - a);
+function size(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * d; cv.height = H * d; g.setTransform(d,0,0,d,0,0);
+}
+addEventListener('resize', size); size();
+
+const sprites = {};
+function glow(h){
+  if (sprites[h]) return sprites[h];
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d'), r = x.createRadialGradient(16,16,0,16,16,16);
+  r.addColorStop(0,'#fff'); r.addColorStop(.2,`hsl(${h} 100% 70%)`); r.addColorStop(1,`hsl(${h} 100% 50% / 0)`);
+  x.fillStyle = r; x.fillRect(0,0,32,32);
+  return sprites[h] = c;
+}
+const stars = Array.from({length:110}, () => ({x:Math.random(), y:Math.random(), s:rnd(.5,1.8), p:rnd(0,7)}));
+const dust = Array.from({length:60}, () => ({x:Math.random(), y:Math.random(), s:rnd(3,9), v:rnd(.008,.035), p:rnd(0,7)}));
+const bokeh = Array.from({length:12}, () => ({x:Math.random(), y:Math.random(), s:rnd(30,80), p:rnd(0,7)}));
+
+function burst(x, y, n = 110, h = 42){
+  const px = x * W, py = y * H;
+  for (let i = 0; i < n; i++){
+    const a = rnd(0, 6.283), v = Math.sqrt(Math.random()) * W * .75;
+    parts.push({x:px, y:py, ox:px, oy:py, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, fade:rnd(.4,.75), s:rnd(4,9), h});
+  }
+  boom();
+}
+function heartPath(x, y, s){
+  g.beginPath(); g.moveTo(x, y + s);
+  g.bezierCurveTo(x - s*2, y - s*.3, x - s*.7, y - s*1.5, x, y - s*.4);
+  g.bezierCurveTo(x + s*.7, y - s*1.5, x + s*2, y - s*.3, x, y + s);
+  g.fill();
+}
+
+let last = 0, clock = 0, nextFire = 0;
+function frame(t){
+  const dt = Math.min((t - last) / 1000 || 0, .05); last = t; clock += dt;
+  g.clearRect(0,0,W,H);
+  g.globalCompositeOperation = 'lighter';
+  if (mode !== 'dark'){
+    g.fillStyle = '#fff';
+    for (const s of stars){ g.globalAlpha = .35 + .35*Math.sin(clock*2 + s.p); g.fillRect(s.x*W, s.y*H, s.s, s.s); }
+    for (const d of dust){
+      d.y -= d.v*dt; if (d.y < 0) d.y = 1;
+      g.globalAlpha = .7; g.drawImage(glow(42), d.x*W + Math.sin(clock + d.p)*10, d.y*H, d.s, d.s);
+    }
+  }
+  if (mode === 'friend' || mode === 'finale'){
+    g.globalAlpha = .1;
+    for (const b of bokeh) g.drawImage(glow(38), b.x*W - b.s/2, b.y*H + Math.sin(clock*.5 + b.p)*20, b.s, b.s);
+  }
+  if (mode === 'friend'){
+    // Two lights travelling together: the friendship
+    for (const side of [0, Math.PI]) for (let i = 0; i < 26; i++){
+      const a = clock*1.3 - i*.055 + side, s = 26 - i*.8;
+      g.globalAlpha = 1 - i/26;
+      g.drawImage(glow(side ? 28 : 46), W*.5 + Math.cos(a)*W*.3 - s/2, H*.87 + Math.sin(a*2)*H*.035 - s/2, s, s);
+    }
+  }
+  if (mode === 'finale'){
+    if (clock > nextFire){ burst(rnd(.15,.85), rnd(.08,.4), 80, [42,48,28,345][Math.random()*4|0]); nextFire = clock + rnd(.8,1.5); }
+    if (Math.random() < .14) parts.push({x:rnd(0,W), y:H+10, vx:rnd(-12,12), vy:-rnd(40,90), life:1, fade:.09, s:rnd(5,11), heart:true});
+  }
+  parts = parts.filter(p => (p.life -= p.fade*dt) > 0);
+  for (const p of parts){
+    p.ox = p.x; p.oy = p.y;
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    g.globalAlpha = Math.min(1, p.life*1.4);
+    if (p.heart){ g.fillStyle = '#f5b84a'; heartPath(p.x, p.y, p.s); continue; }
+    p.vx *= Math.pow(.22, dt); p.vy = p.vy*Math.pow(.22, dt) + H*.09*dt;
+    g.strokeStyle = `hsl(${p.h} 100% 68%)`; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(p.ox - p.vx*.04, p.oy - p.vy*.04); g.lineTo(p.x, p.y); g.stroke();
+    const s = p.s * (.5 + Math.random());
+    g.drawImage(glow(p.h), p.x - s/2, p.y - s/2, s, s);
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Sound (generated, no audio files) ---------- */
+let ac, master, noise, musicTimer, beat = 0;
+function audioStart(){
+  try {
+    if (!ac){
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.connect(ac.destination);
+      noise = ac.createBuffer(1, ac.sampleRate*1.5, ac.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/d.length, 3);
+    }
+    ac.resume(); master.gain.value = muted ? 0 : .8;
+  } catch(e) { ac = null; }
+}
+function tone(f, dur, vol, delay = 0, type = 'sine', endF){
+  if (!ac) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), v = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (endF) o.frequency.exponentialRampToValueAtTime(endF, t + dur);
+  v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + .03);
+  v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(v); v.connect(master); o.start(t); o.stop(t + dur + .05);
+}
+function boom(){
+  if (!ac) return;
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain();
+  s.buffer = noise; f.type = 'lowpass'; f.frequency.value = rnd(600,1800); v.gain.value = .35;
+  s.connect(f); f.connect(v); v.connect(master); s.start();
+  tone(110, .6, .4, 0, 'sine', 40);
+}
+const heartbeat = () => { tone(75,.25,.8,0,'sine',40); tone(65,.25,.55,.25,'sine',35); tone(880,.35,.08); };
+function music(){
+  // Gentle original progression: C, A minor, F, G
+  const chords = [[262,330,392],[220,262,330],[175,220,262],[196,247,294]];
+  const c = chords[(beat/8|0) % 4];
+  if (beat % 8 === 0) c.forEach(f => tone(f/2, 4, .07, 0, 'triangle'));
+  tone(c[[0,1,2,1,0,2,1,2][beat%8]]*2, 1.2, .07);
+  beat++;
+}
+
+/* ---------- Story ---------- */
+function play(){
+  if (tl) tl.kill();
+  clearInterval(musicTimer); beat = 0; parts = []; mode = 'dark';
+  gsap.set('.scene, .scene *', {clearProps:'opacity,visibility,transform,filter'});
+  gsap.set('.mirror', {opacity:.25, scaleY:-1});
+  gsap.set(['#sky','#rays','#flash'], {opacity:0});
+  $('#replay').style.display = 'none';
+
+  const show = (id, at) => tl.fromTo(id, {autoAlpha:0}, {autoAlpha:1, duration:1}, at);
+  const hide = (id, at) => tl.to(id, {autoAlpha:0, scale:1.06, filter:'blur(8px)', duration:.9}, at);
+  tl = gsap.timeline();
+
+  tl.call(() => { mode = 'dust'; musicTimer = setInterval(music, 480); }, null, .8)
+    .to('#sky', {opacity:1, duration:3}, .8);
+  show('#s1', 2.2); tl.from('#s1 .line', {y:25, duration:2}, 2.2); hide('#s1', 6);
+
+  tl.set('#s2', {autoAlpha:1}, 7);
+  [3,2,1].forEach((n,i) => {
+    const at = 7 + i*1.3;
+    tl.call(() => { $('#num').textContent = n; heartbeat(); }, null, at)
+      .fromTo('#num', {scale:.1, opacity:0, rotationX:70, transformPerspective:600}, {scale:1, opacity:1, rotationX:0, duration:.7, ease:'back.out(1.6)'}, at)
+      .to('#num', {scale:1.5, opacity:0, duration:.4, ease:'power2.in'}, at + .85);
+  });
+  tl.set('#s2', {autoAlpha:0}, 11);
+
+  tl.to('#flash', {opacity:1, duration:.12}, 11.1).to('#flash', {opacity:0, duration:1.2}, 11.22)
+    .to('#rays', {opacity:1, duration:1.5}, 11.2)
+    .set('#s3', {autoAlpha:1}, 11.2)
+    .from('#s3 .yr', {scale:.15, opacity:0, rotationY:-80, transformPerspective:700, duration:1.6, ease:'expo.out'}, 11.2)
+    .from('#s3 .mirror', {opacity:0, duration:1}, 12)
+    .from('#s3 .hny', {y:50, opacity:0, duration:1.2, ease:'power3.out'}, 12.2)
+    .to('#s3 .yr', {scale:1.06, duration:4, ease:'sine.inOut'}, 12.8);
+  [[11.2,.5,.3],[11.6,.2,.18],[12,.8,.22],[12.7,.3,.75],[13.4,.75,.7],[14.2,.5,.15],[15,.2,.3],[15.6,.8,.35]]
+    .forEach(([at,x,y]) => tl.call(burst, [x,y,140], at));
+  hide('#s3', 17);
+
+  tl.call(() => mode = 'friend', null, 17.8).to('#rays', {opacity:.35, duration:2}, 17);
+  show('#s4', 18);
+  tl.from('#s4 p:first-child', {y:30, opacity:0, duration:1.6}, 18)
+    .from('#s4 p:last-child', {y:30, opacity:0, duration:1.6}, 21);
+  hide('#s4', 27);
+
+  tl.call(() => { mode = 'finale'; nextFire = 0; }, null, 28).to('#rays', {opacity:.8, duration:2}, 28);
+  tl.set('#s5', {autoAlpha:1}, 28)
+    .from('#s5 > *', {y:35, opacity:0, scale:.85, duration:1.4, stagger:1.3, ease:'power3.out'}, 28.2)
+    .call(() => $('#replay').style.display = 'block', null, 35);
+}
+
+$('#open').onclick = () => {
+  audioStart();
+  if (!window.gsap){ $('#open').textContent = 'Animation could not load. Check your internet and reload.'; return; }
+  $('#start').style.display = 'none';
+  play();
+};
+$('#replay').onclick = () => { audioStart(); play(); };
+$('#mute').onclick = e => {
+  muted = !muted;
+  if (master) master.gain.value = muted ? 0 : .8;
+  e.target.textContent = muted ? 'Unmute' : 'Mute';
+  e.target.setAttribute('aria-pressed', muted);
+};
+</script>
+</body>
+</html>
